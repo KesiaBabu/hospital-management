@@ -1,0 +1,10 @@
+# Backend dependencies (Django + DRF + MySQL via PyMySQL).
+# The original `pip freeze` dump is kept in requirements-legacy-freeze.txt for reference.
+Django==5.0
+djangorestframework==3.16.0
+PyMySQL==1.1.1
+cryptography>=42        # needed by PyMySQL for MySQL 8 (caching_sha2_password) logins
+python-dotenv>=1.0
+Pillow==10.1.0          # ImageField (doctor profile pictures)
+xhtml2pdf==0.2.15       # consultation + bill PDFs
+reportlab==4.0.9
