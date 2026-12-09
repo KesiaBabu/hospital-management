@@ -86,14 +86,26 @@ WSGI_APPLICATION = 'hospitalmanagement.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': os.getenv('DB_ENGINE', 'django.db.backends.mysql'),
         'NAME': os.getenv('DB_NAME'),
         'USER': os.getenv('DB_USER'),
         'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
+        # "NAME": os.getenv("TIDB_DB_NAME"),
+        # "USER": os.getenv("TIDB_USER"),
+        # "PASSWORD": os.getenv("TIDB_PASSWORD"),
+        # "HOST": os.getenv("TIDB_HOST"),
+        # "PORT": os.getenv("TIDB_PORT", "4000"),
+        "OPTIONS": {
+            "ssl": {
+                "ca": str(BASE_DIR / "certificates" / "isrgrootx1.pem"),
+            },
+        },    
     }
 }
+if os.getenv('DB_SSL_CA'):
+    DATABASES['default']['OPTIONS'] = {'ssl': {'ca': os.getenv('DB_SSL_CA')}}
 
 
 # Password validation
